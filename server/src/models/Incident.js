@@ -9,5 +9,6 @@ const incidentSchema = new mongoose.Schema({
 });
 
 incidentSchema.index({ monitor: 1, startedAt: -1 });
+incidentSchema.index({ monitor: 1, resolvedAt: 1 });
 
 module.exports = mongoose.model('Incident', incidentSchema);
