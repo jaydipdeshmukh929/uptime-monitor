@@ -62,3 +62,37 @@ exports.remove = asyncHandler(async (req, res) => {
   await monitor.deleteOne();
   res.status(204).end();
 });
+
+exports.stats = asyncHandler(async (req, res) => {
+  const monitor = await findOwned(req);
+  const hours = Math.min(Math.max(parseInt(req.query.hours, 10) || 24, 1), 720);
+  const since = new Date(Date.now() - hours * 3600 * 1000);
+
+  const [agg] = await Check.aggregate([
+    { $match: { monitor: monitor._id, checkedAt: { $gte: since } } },
+    {
+      $group: {
+        _id: null,
+        total: { $sum: 1 },
+        up: { $sum: { $cond: [{ $eq: ['$status', 'up'] }, 1, 0] } },
+        avgResponseMs: { $avg: '$responseTimeMs' },
+      },
+    },
+  ]);
+
+  const incidents = await Incident.find({ monitor: monitor._id }).sort({ startedAt: -1 }).limit(10);
+  res.json({
+    hours,
+    totalChecks: agg?.total || 0,
+    uptimePercent: agg ? Number(((agg.up / agg.total) * 100).toFixed(2)) : null,
+    avgResponseMs: agg?.avgResponseMs ? Math.round(agg.avgResponseMs) : null,
+    incidents,
+  });
+});
+
+exports.checks = asyncHandler(async (req, res) => {
+  const monitor = await findOwned(req);
+  const limit = Math.min(parseInt(req.query.limit, 10) || 50, 200);
+  const checks = await Check.find({ monitor: monitor._id }).sort({ checkedAt: -1 }).limit(limit);
+  res.json({ checks: checks.reverse() }); // oldest first, ready for a chart
+});
