@@ -56,6 +56,7 @@ cd server && npm test
 Covers auth, monitor CRUD, ownership isolation, mass-assignment protection, SSRF blocking, incident open/close logic and private-IP detection. Tests use a separate `uptime-monitor-test` database.
 
 ## Screenshots
+![Detail](docs/screenshots/login.png)
 ![Dashboard](docs/screenshots/dashboard.png)
 ![Detail](docs/screenshots/detail.png)
 
