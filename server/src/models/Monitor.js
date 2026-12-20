@@ -15,8 +15,6 @@ const monitorSchema = new mongoose.Schema(
 );
 
 // The scheduler's "which monitors are due?" query uses this
-monitorSchema.index({ isActive: 1, lastCheckedAt: 1 });
 
-router.get('/:id/stats', c.stats);
-router.get('/:id/checks', c.checks);
+monitorSchema.index({ isActive: 1, lastCheckedAt: 1 });
 module.exports = mongoose.model('Monitor', monitorSchema);

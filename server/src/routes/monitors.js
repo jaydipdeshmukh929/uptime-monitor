@@ -21,5 +21,9 @@ router.post('/', rules(false), validate, c.create);
 router.get('/:id', c.get);
 router.patch('/:id', rules(true), validate, c.update);
 router.delete('/:id', c.remove);
+router.delete('/:id', c.remove);
+router.get('/:id/stats', c.stats);
+router.get('/:id/checks', c.checks);
+
 
 module.exports = router;
