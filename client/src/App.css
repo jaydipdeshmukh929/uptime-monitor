@@ -5,7 +5,6 @@ header { display: flex; justify-content: space-between; align-items: center; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .between { justify-content: space-between; }
 .list { list-style: none; padding: 0; }
-.auth { max-width: 360px; margin: 80px auto; display: flex; flex-direction: column; gap: 10px; }
 input, select { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
 button { padding: 8px 12px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
 button:disabled { opacity: .6; }
@@ -22,3 +21,73 @@ button.link { background: none; color: #2563eb; padding: 0; }
 .stats strong { font-size: 24px; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; }
+/* ---------- Auth pages ---------- */
+.auth-page { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh; }
+
+.auth-brand {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 100%);
+  color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 28px;
+}
+.auth-brand h1 { font-size: 36px; line-height: 1.2; margin: 0; max-width: 460px; }
+.auth-brand ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; font-size: 17px; }
+.auth-brand .tick {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px;
+  background: rgba(255,255,255,.2); border-radius: 50%; font-size: 13px;
+}
+.brand-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+.pulse {
+  width: 12px; height: 12px; border-radius: 50%; background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74,222,128,.7); animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 12px rgba(74,222,128,0); }
+  100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+}
+
+.auth-main { display: grid; place-items: center; padding: 32px 20px; background: #f9fafb; }
+.auth-form {
+  width: 100%; max-width: 400px; background: #fff; padding: 36px; border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(17,24,39,.08); display: flex; flex-direction: column; gap: 16px;
+}
+.auth-form h2 { margin: 0; font-size: 26px; }
+.auth-sub { margin: -8px 0 4px; color: #6b7280; }
+.auth-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #374151; }
+.auth-form input {
+  padding: 11px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; width: 100%; box-sizing: border-box;
+  transition: border-color .15s, box-shadow .15s;
+}
+.auth-form input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 64px; }
+.toggle {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: none; color: #2563eb; padding: 6px 8px; font-size: 13px; font-weight: 600;
+}
+
+.auth-submit {
+  margin-top: 4px; padding: 12px; font-size: 16px; font-weight: 600; border-radius: 8px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; justify-content: center; align-items: center;
+  transition: transform .1s, box-shadow .15s;
+}
+.auth-submit:hover:not(:disabled) { box-shadow: 0 6px 16px rgba(37,99,235,.35); transform: translateY(-1px); }
+
+.auth-error {
+  background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 8px; font-size: 14px;
+}
+.auth-switch { text-align: center; margin: 4px 0 0; color: #6b7280; font-size: 14px; }
+.auth-switch a { color: #2563eb; font-weight: 600; text-decoration: none; }
+.auth-switch a:hover { text-decoration: underline; }
+
+.spinner {
+  width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
+  border-radius: 50%; animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 800px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-brand { padding: 32px 24px; gap: 16px; }
+  .auth-brand h1 { font-size: 24px; }
+  .auth-brand ul { display: none; }
+}
