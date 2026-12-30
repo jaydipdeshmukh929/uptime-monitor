@@ -1,3 +1,4 @@
+**Live demo:** https://uptime-monitor-ten-jade.vercel.app (API on Render free tier; first request may take ~50 s to wake up)
 # Uptime Monitor
 
 A full-stack MERN app that watches websites and APIs. Users add URLs, the server checks them automatically, records outages as incidents, and a dashboard shows status, uptime % and response times.
